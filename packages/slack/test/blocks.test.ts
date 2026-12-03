@@ -145,22 +145,22 @@ describe("S2 batch redemption in Slack", () => {
   });
 });
 
-describe("S7 plan limit in Slack", () => {
+describe("flat-pricing S3 locked shop in Slack", () => {
   const home = { balances: { received: 4, given: 1, redeemable: 3 }, allowance: { day: "2026-11-25" as never, limit: 5, used: 1, remaining: 4 }, leaderboard: null, rewards: [], level: null };
 
-  test("an admin of a Free workspace over its limit sees the upgrade prompt in App Home", () => {
-    const json = JSON.stringify(homeView({ ...home, upgradePrompt: { activeMembers: 12, limit: 10 } }, ctx).blocks);
-    expect(json).toContain("Your workspace is over the Free plan limit (12 of 10 active members)");
-    expect(json).toContain("<https://propi.example/admin/billing|Upgrade to Pro>");
+  test("an admin of a workspace with no subscription sees the trial prompt in App Home", () => {
+    const json = JSON.stringify(homeView({ ...home, upgradePrompt: true }, ctx).blocks);
+    expect(json).toContain("Your workspace has no active subscription.");
+    expect(json).toContain("<https://propi.example/admin/billing|Start your 2-month free trial>");
   });
 
-  test("without the prompt field (or null) the App Home is unchanged", () => {
-    expect(homeView({ ...home, upgradePrompt: null }, ctx)).toEqual(homeView(home, ctx));
-    expect(JSON.stringify(homeView(home, ctx).blocks)).not.toContain("Free plan");
+  test("without the prompt field (or false) the App Home is unchanged", () => {
+    expect(homeView({ ...home, upgradePrompt: false }, ctx)).toEqual(homeView(home, ctx));
+    expect(JSON.stringify(homeView(home, ctx).blocks)).not.toContain("subscription");
   });
 
-  test("a refused redemption explains the plan limit", () => {
-    expect(errorText({ code: "plan_limit", limit: 10, activeMembers: 12 } as never, ctx)).toBe("Your workspace is over the Free plan limit. Ask an admin to upgrade to Pro.");
+  test("a refused redemption explains that the shop needs a subscription", () => {
+    expect(errorText({ code: "plan_limit" }, ctx)).toBe("The reward shop needs an active subscription. Ask an admin to start the 2-month free trial.");
   });
 });
 
@@ -182,7 +182,7 @@ describe("i18n S1 S4d Slack texts in Spanish", () => {
       "Eso costaría 6 tacos, pero hoy te quedan 2 tacos por dar. Menciona a menos personas o usa menos tacos; tu cupo se renueva a medianoche.",
     );
     expect(errorText({ code: "illegal_transition", from: "approved" } as never, es)).toBe("Ese canje ya está aprobado.");
-    expect(errorText({ code: "plan_limit", limit: 10, activeMembers: 12 } as never, es)).toBe("Tu espacio de trabajo superó el límite del plan Free. Pídele a un admin que pase a Pro.");
+    expect(errorText({ code: "plan_limit" }, es)).toBe("La tienda necesita una suscripción activa. Pídele a un admin que empiece la prueba gratis de 2 meses.");
   });
 
   test("a redemption approval with a quantity, its buttons and the member's notice", () => {
@@ -200,10 +200,11 @@ describe("i18n S1 S4d Slack texts in Spanish", () => {
   });
 
   test("the App Home is in Spanish (es-419 groups thousands with a comma too)", () => {
-    const json = JSON.stringify(homeView({ ...homeData, upgradePrompt: { activeMembers: 12, limit: 10 } }, es).blocks);
+    const json = JSON.stringify(homeView({ ...homeData, upgradePrompt: true }, es).blocks);
     expect(json).toContain("*Recibidos*\\n:taco: 1,234");
     expect(json).toContain("*Te quedan por dar hoy*\\n4 de 5");
-    expect(json).toContain("<https://propi.example/admin/billing|Pasar a Pro>");
+    expect(json).toContain("Tu espacio de trabajo no tiene una suscripción activa.");
+    expect(json).toContain("<https://propi.example/admin/billing|Empieza tu prueba gratis de 2 meses>");
     expect(json).toContain(":shopping_bags: Tienda");
     expect(json).not.toMatch(/You can spend|Left to give|Received/);
     expect(JSON.stringify(homeView(homeData, ctx).blocks)).toContain("*Received*\\n:taco: 1,234");

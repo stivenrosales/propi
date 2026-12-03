@@ -285,7 +285,7 @@ export type ShopError =
   | { readonly code: "collab_not_found" }
   | { readonly code: "collab_closed" } // S58
   | { readonly code: "deadline_not_reached" } // S58
-  | { readonly code: "plan_limit"; readonly limit: number; readonly activeMembers: number }; // S7: Free plan over its member limit
+  | { readonly code: "plan_limit" }; // flat-pricing S3: no live subscription (start the trial)
 
 export type RedemptionEventType = `redemption.${"created" | "approved" | "rejected" | "cancelled" | "fulfilled"}`;
 

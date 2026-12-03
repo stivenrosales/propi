@@ -334,8 +334,8 @@ describe("S2 batch redemption: one redemption carries a quantity", () => {
     expect(budgetSpent([(ok.writes.at(-1) as { redemption: Redemption }).redemption], "2026-11")).toBe(7500);
   });
 
-  test("S2: the Free plan limit (plan_limit) still applies to a batch", () => {
-    expect(decideRedeem(snap({ plan: { overLimit: true, limit: 10, activeMembers: 11 } as never }), qty(2), NOW).outcome).toEqual({ ok: false, error: { code: "plan_limit", limit: 10, activeMembers: 11 } });
+  test("S2: a locked workspace (no subscription) refuses a batch with plan_limit", () => {
+    expect(decideRedeem(snap({ plan: { plan: "none", activeMembers: 11, locked: true } }), qty(2), NOW).outcome).toEqual({ ok: false, error: { code: "plan_limit" } });
   });
 
   test("S2: a quantity that is not a positive integer is refused", () => {

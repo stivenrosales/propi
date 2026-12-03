@@ -45,7 +45,7 @@ export interface RuntimeOptions {
   readonly ids?: Ids;
   /** S91: only when OPENROUTER_API_KEY is set. */
   readonly summarizer?: Summarizer | null;
-  /** S7: true when POLAR_* billing env is set; enables the Free plan limit and the App Home prompt. */
+  /** flat-pricing S3: true when POLAR_* billing env is set; enables the locked shop and the App Home prompt. */
   readonly billing?: boolean;
 }
 

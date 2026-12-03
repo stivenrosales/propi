@@ -63,7 +63,7 @@ describe.skipIf(!hasDatabase)("billing store (S6)", () => {
     const billing = createDbBilling(pg!);
     await billing.setComped("ws-b2" as WorkspaceId, true);
     const ports = createDbPorts(pg!);
-    expect(await workspacePlan({ billing, directory: ports.directory, clock: { now: () => T0 } }, "ws-b2" as WorkspaceId)).toEqual({ plan: "comped", activeMembers: 0, limit: null, overLimit: false });
+    expect(await workspacePlan({ billing, directory: ports.directory, clock: { now: () => T0 } }, "ws-b2" as WorkspaceId)).toEqual({ plan: "comped", activeMembers: 0, locked: false });
     await billing.setComped("ws-b2" as WorkspaceId, false);
     expect((await billing.account("ws-b2" as WorkspaceId)).comped).toBe(false);
     // The store plugs into createApp as the plan source.
@@ -71,7 +71,7 @@ describe.skipIf(!hasDatabase)("billing store (S6)", () => {
   });
 });
 
-describe.skipIf(!hasDatabase)("billing store one live subscription per workspace (S12a) and seats (S11)", () => {
+describe.skipIf(!hasDatabase)("billing store one live subscription per workspace (S12a) ", () => {
   const W3 = "ws-b3" as WorkspaceId;
   const W4 = "ws-b4" as WorkspaceId;
   const apply = (billing: ReturnType<typeof createDbBilling>, eventId: string, s: SubscriptionRecord, receivedAt: Instant = T0) =>
@@ -101,13 +101,5 @@ describe.skipIf(!hasDatabase)("billing store one live subscription per workspace
     const next = sub({ workspaceId: W4, subscriptionId: "sub_new", sourceUpdatedAt: (T0 + 1000) as Instant });
     expect(await apply(billing, "e4_2", next)).toBe("applied");
     expect((await billing.account(W4)).subscription).toEqual(next);
-  });
-
-  test("S11: recordSeats stores the seats of the stored subscription id only", async () => {
-    const billing = createDbBilling(pg!);
-    await billing.recordSeats(W4, "sub_other", 99);
-    expect((await billing.account(W4)).subscription?.seats).toBe(12);
-    await billing.recordSeats(W4, "sub_new", 15);
-    expect((await billing.account(W4)).subscription?.seats).toBe(15);
   });
 });

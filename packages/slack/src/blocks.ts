@@ -328,8 +328,8 @@ export interface HomeData {
   readonly leaderboard: { readonly month: readonly LeaderboardRow[]; readonly allTime: readonly LeaderboardRow[] } | null;
   readonly rewards: readonly Reward[];
   readonly level: { readonly level: number; readonly title: string } | null;
-  /** S7: set for admins of a Free workspace over its member limit; absent or null shows nothing. */
-  readonly upgradePrompt?: { readonly activeMembers: number; readonly limit: number } | null;
+  /** flat-pricing S3: true for admins of a workspace with no live subscription; absent or false shows nothing. */
+  readonly upgradePrompt?: boolean;
 }
 
 const MEDALS = [":first_place_medal:", ":second_place_medal:", ":third_place_medal:"];
@@ -357,10 +357,9 @@ export function homeView(d: HomeData, ctx: RenderContext): HomeView {
     },
   ];
   if (d.level !== null) blocks.push(context(t("level", { level: d.level.level, title: escapeText(d.level.title) })));
-  if (d.upgradePrompt != null) {
-    const p = d.upgradePrompt;
+  if (d.upgradePrompt === true) {
     const link = ctx.appUrl === null ? t("upgradeNoLink") : `<${ctx.appUrl}/admin/billing|${t("upgradeLink")}>`;
-    blocks.push(md(t("upgrade", { active: p.activeMembers, limit: p.limit, link })));
+    blocks.push(md(t("upgrade", { link })));
   }
   if (ctx.appUrl !== null) blocks.push(context(`<${ctx.appUrl}/app|${t("dashboard")}> · <${ctx.appUrl}/app/shop|${t("shopLink", { Plural })}>`));
   blocks.push(divider);

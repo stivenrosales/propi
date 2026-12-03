@@ -63,12 +63,13 @@ function onBehalfOf(cmd: Redeem): OnBehalfOf | null {
 }
 
 /**
- * S7: a Free workspace over its member limit takes no new redemptions, and (S12b) no contributions to
- * group rewards; recognition is unaffected. Null plan = billing not configured (no limit).
+ * flat-pricing S3: a locked workspace (no live subscription, not comped) takes no new redemptions, and
+ * (S12b) no contributions to group rewards; recognition is unaffected. Null plan = billing not
+ * configured (self-host: never locked).
  */
 export function planLimitReject<T>(plan: PlanState | null | undefined): ShopDecision<T> | null {
-  if (plan?.overLimit !== true) return null;
-  return shopReject({ code: "plan_limit", limit: plan.limit ?? 0, activeMembers: plan.activeMembers });
+  if (plan?.locked !== true) return null;
+  return shopReject({ code: "plan_limit" });
 }
 
 /**

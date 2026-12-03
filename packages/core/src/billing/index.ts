@@ -1,14 +1,12 @@
-// S6, S7: plans and entitlement. Pure: the subscription record and member count come from ports.
+// S6, flat-pricing S1-S3: plans and entitlement. Pure: the subscription record comes from a port.
 //
-// Plans: Free (up to FREE_MEMBER_LIMIT active members), Pro (billed per member per month by the
-// billing provider), Comped (treated as Pro, never billed). "Active member" means a member who is not
-// deactivated (`member.active`); it is the simplest count the data supports and the one admins control.
-// Recognition is never limited by the plan; only new reward shop redemptions are (see decideRedeem).
+// One flat price per workspace (monthly or yearly), with a 2-month trial that Polar runs on the product.
+// Plans: none (no live subscription: the workspace is locked), Pro (trialing or paid), Comped (never
+// billed). Recognition is never limited by the plan; a locked workspace only takes no new reward shop
+// redemptions or contributions (see planLimitReject). The active member count is informational.
 import type { Instant, WorkspaceId } from "../shared/types.ts";
 
-export const FREE_MEMBER_LIMIT = 5;
-
-export type PlanName = "free" | "pro" | "comped";
+export type PlanName = "none" | "pro" | "comped";
 
 /** The provider's subscription statuses (Polar uses Stripe's set). */
 export type SubscriptionStatus = "incomplete" | "incomplete_expired" | "trialing" | "active" | "past_due" | "canceled" | "unpaid";
@@ -22,7 +20,7 @@ export interface SubscriptionRecord {
   readonly status: SubscriptionStatus | (string & {});
   readonly currentPeriodEnd: Instant | null;
   readonly cancelAtPeriodEnd: boolean;
-  /** Seats bought (seat-based pricing); null when the price is not seat-based. */
+  /** Seats as the provider reports them; null for the flat price (stored, never synced). */
   readonly seats: number | null;
   /** The provider's modification time: an older report never overwrites a newer one. */
   readonly sourceUpdatedAt: Instant;
@@ -36,9 +34,8 @@ export interface BillingAccount {
 export interface PlanState {
   readonly plan: PlanName;
   readonly activeMembers: number;
-  /** Null when the plan has no member limit. */
-  readonly limit: number | null;
-  readonly overLimit: boolean;
+  /** True when there is no live subscription and the workspace is not comped. */
+  readonly locked: boolean;
 }
 
 /** Statuses that keep Pro while the provider still collects (past_due retries the payment). */
@@ -50,11 +47,11 @@ export function isProSubscription(s: SubscriptionRecord, now: Instant): boolean 
   return s.status === "canceled" && s.currentPeriodEnd !== null && s.currentPeriodEnd > now;
 }
 
-/** S7: the plan a workspace is on and whether it is over the Free member limit. */
+/** flat-pricing S3: the plan a workspace is on; locked when not comped and with no live subscription. */
 export function planState(account: BillingAccount, activeMembers: number, now: Instant): PlanState {
-  if (account.comped) return { plan: "comped", activeMembers, limit: null, overLimit: false };
-  if (account.subscription !== null && isProSubscription(account.subscription, now)) return { plan: "pro", activeMembers, limit: null, overLimit: false };
-  return { plan: "free", activeMembers, limit: FREE_MEMBER_LIMIT, overLimit: activeMembers > FREE_MEMBER_LIMIT };
+  if (account.comped) return { plan: "comped", activeMembers, locked: false };
+  if (account.subscription !== null && isProSubscription(account.subscription, now)) return { plan: "pro", activeMembers, locked: false };
+  return { plan: "none", activeMembers, locked: true };
 }
 
 export function activeMemberCount(members: readonly { readonly active: boolean }[]): number {
@@ -64,27 +61,6 @@ export function activeMemberCount(members: readonly { readonly active: boolean }
 /** S12a: a workspace with a live subscription (Pro by isProSubscription) cannot start a second checkout. */
 export function canStartCheckout(account: BillingAccount, now: Instant): boolean {
   return account.subscription === null || !isProSubscription(account.subscription, now);
-}
-
-/** Statuses whose seats follow the active member count (S11); past_due and canceled are left alone. */
-const SEAT_SYNCED: readonly string[] = ["active", "trialing"];
-
-/**
- * S11: the seat count to set on the workspace's Polar subscription, or null when nothing changes:
- * comped, Free, not seat-based, not active/trialing, or the seats already equal the active members
- * (at least 1 seat).
- */
-export function seatTarget(account: BillingAccount, activeMembers: number): number | null {
-  const s = account.subscription;
-  // A subscription set to cancel at period end keeps its seats until it ends.
-  if (account.comped || s === null || s.seats === null || s.cancelAtPeriodEnd || !SEAT_SYNCED.includes(s.status)) return null;
-  const target = Math.max(1, activeMembers);
-  return target === s.seats ? null : target;
-}
-
-/** S11: the provider call that changes a subscription's seats (proration per the provider default). */
-export interface SeatUpdater {
-  updateSeats(subscriptionId: string, seats: number): Promise<void>;
 }
 
 /**
@@ -104,8 +80,6 @@ export interface BillingStore {
    * (isProSubscription at receivedAt), otherwise "foreign".
    */
   applySubscriptionEvent(e: { readonly eventId: string; readonly type: string; readonly receivedAt: Instant; readonly subscription: SubscriptionRecord }): Promise<ApplyBillingResult>;
-  /** S11: the seats just set at the provider, stored on the subscription with that id only. */
-  recordSeats(ws: WorkspaceId, subscriptionId: string, seats: number): Promise<void>;
   /** Comped workspaces are treated as Pro and never billed. */
   setComped(ws: WorkspaceId, comped: boolean): Promise<void>;
 }

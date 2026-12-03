@@ -8,7 +8,7 @@ export { requestHash } from "./hash.ts";
 // i18n S3: the language a member or a channel reads.
 export { memberLocale, workspaceLocale } from "./locale.ts";
 // Billing and plans (S6, S7).
-export { syncSeats, workspacePlan, type PlanDeps, type SeatSyncReport } from "./billing/index.ts";
+export { workspacePlan, type PlanDeps } from "./billing/index.ts";
 // Shop (S44-S59, S108).
 export * from "./shop/index.ts";
 // Engagement (S60-S68, S73-S79, S92-S96).

@@ -76,10 +76,6 @@ export function createDbBilling(prisma: PrismaClient): BillingStore {
       });
     },
 
-    async recordSeats(ws, subscriptionId, seats) {
-      await prisma.$executeRaw`UPDATE subscription SET seats = ${seats}, updated_at = now() WHERE workspace_id = ${ws} AND subscription_id = ${subscriptionId}`;
-    },
-
     async setComped(ws, comped) {
       await prisma.$executeRaw`UPDATE workspace SET comped = ${comped} WHERE id = ${ws}`;
     },

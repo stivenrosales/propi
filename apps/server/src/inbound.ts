@@ -129,9 +129,9 @@ export async function homeFor(d: InboundDeps, ws: WorkspaceId, actor: Extract<Ac
     memberLevel({ reader: d.rt.ports.reader, levels: d.rt.engagement.levels }, ws, actor.memberId),
   ]);
   const leaderboard = month.ok && allTime.ok ? { month: month.value, allTime: allTime.value } : null;
-  // S7: admins of a Free workspace over its member limit see the upgrade prompt.
+  // flat-pricing S3: admins of a workspace with no live subscription see the trial prompt.
   const plan = d.rt.billing !== null && actor.role === "admin" ? await workspacePlan({ billing: d.rt.billing, directory: d.rt.ports.directory, clock: d.rt.ports.clock }, ws) : null;
-  const upgradePrompt = plan !== null && plan.overLimit && plan.limit !== null ? { activeMembers: plan.activeMembers, limit: plan.limit } : null;
+  const upgradePrompt = plan !== null && plan.locked;
   return homeView({ balances, allowance, leaderboard, rewards, level, upgradePrompt }, ctx);
 }
 

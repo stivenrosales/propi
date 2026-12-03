@@ -20,11 +20,6 @@ export function createMemoryBillingStore(): BillingStore & { put(s: Subscription
       subs.set(e.subscription.workspaceId, e.subscription);
       return "applied";
     },
-    async recordSeats(ws, subscriptionId, seats) {
-      await Promise.resolve();
-      const prev = subs.get(ws);
-      if (prev !== undefined && prev.subscriptionId === subscriptionId) subs.set(ws, { ...prev, seats });
-    },
     async setComped(ws, on) {
       await Promise.resolve();
       if (on) comped.add(ws);
