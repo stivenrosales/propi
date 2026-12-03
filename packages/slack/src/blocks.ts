@@ -15,6 +15,8 @@ import { ACTIONS, redeemQuantityValue, redeemValue } from "./interact.ts";
 
 /** A Block Kit block. Kept structural: Slack validates the JSON, tests pin the shapes. */
 export type Block = { readonly type: string } & Readonly<Record<string, unknown>>;
+/** Slack's confirmation dialog object. It has no `type` field: Slack refuses the whole view if one is sent. */
+type ConfirmDialog = { readonly title: Block; readonly text: Block; readonly confirm: Block; readonly deny: Block };
 
 export interface SlackMessageBody {
   /** Fallback text for notifications and screen readers. */
@@ -41,7 +43,7 @@ const md = (text: string): Block => ({ type: "section", text: { type: "mrkdwn", 
 const context = (text: string): Block => ({ type: "context", elements: [{ type: "mrkdwn", text }] });
 const header = (text: string): Block => ({ type: "header", text: { type: "plain_text", text: text.slice(0, 150), emoji: true } });
 const divider: Block = { type: "divider" };
-const button = (text: string, actionId: string, value: string, style?: "primary" | "danger", confirm?: Block): Block => ({
+const button = (text: string, actionId: string, value: string, style?: "primary" | "danger", confirm?: ConfirmDialog): Block => ({
   type: "button",
   text: { type: "plain_text", text, emoji: true },
   action_id: actionId,
@@ -273,7 +275,6 @@ function quantityPicker(r: Reward, options: readonly { label: string; rewardId: 
     placeholder: { type: "plain_text", text: t("picker.placeholder"), emoji: true },
     options: choices.slice(0, 100),
     confirm: {
-      type: "confirm" as const,
       title: { type: "plain_text", text: t("picker.title") },
       text: { type: "mrkdwn", text: t("picker.text", { title: escapeText(r.title) }) },
       confirm: { type: "plain_text", text: t("redeem") },
@@ -288,8 +289,7 @@ function rewardBlocks(r: Reward, redeemable: number, ctx: RenderContext): Block[
   const desc = r.description === "" ? "" : `\n${escapeText(r.description)}`;
   const section: Block = { ...md(`*${escapeText(r.title)}* · ${units(ctx, r.cost)}${stock}${desc}`) };
   const affordable = redeemable >= r.cost;
-  const confirm = (label: string): Block => ({
-    type: "confirm" as const,
+  const confirm = (label: string): ConfirmDialog => ({
     title: { type: "plain_text", text: t("confirm.title") },
     text: { type: "mrkdwn", text: t("confirm.text", { cost: amount(ctx, r.cost), label: escapeText(label) }) },
     confirm: { type: "plain_text", text: t("redeem") },

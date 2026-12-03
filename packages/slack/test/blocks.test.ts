@@ -55,7 +55,7 @@ describe("notifications", () => {
 describe("shop and App Home", () => {
   test("S48: an affordable reward has a Redeem button with a confirm dialog", () => {
     const blocks = shopBlocks([reward()], 5, ctx);
-    expect(blocks[1]).toMatchObject({ type: "actions", elements: [{ type: "button", action_id: "propi_redeem", value: "reward-mug", confirm: { type: "confirm" } }] });
+    expect(blocks[1]).toMatchObject({ type: "actions", elements: [{ type: "button", action_id: "propi_redeem", value: "reward-mug", confirm: { title: { type: "plain_text" } } }] });
     expect(JSON.stringify(blocks[0])).toContain("A &lt;b&gt; mug");
   });
 
@@ -106,6 +106,14 @@ describe("shop and App Home", () => {
   });
 });
 
+test("Slack confirmation dialogs carry no type field, or views.publish answers invalid_arguments", () => {
+  const blocks = shopBlocks([reward({ stock: 4 }), reward({ variants: [{ id: "s", name: "S", stock: 2 }] })], 9, ctx);
+  const confirms: Record<string, unknown>[] = [];
+  JSON.stringify(blocks, (k, v) => (k === "confirm" && typeof v === "object" && "title" in v ? (confirms.push(v), v) : v));
+  expect(confirms.length).toBeGreaterThan(0);
+  for (const c of confirms) expect(c).not.toHaveProperty("type");
+});
+
 describe("S2 batch redemption in Slack", () => {
   test("S2: an affordable reward with room for more units gets a quantity picker with the total per option", () => {
     const blocks = shopBlocks([reward({ stock: 4 })], 9, ctx);
@@ -119,7 +127,7 @@ describe("S2 batch redemption in Slack", () => {
         { text: { type: "plain_text", text: "2 × Mug · 6 tacos" }, value: "reward-mug#2" },
         { text: { type: "plain_text", text: "3 × Mug · 9 tacos" }, value: "reward-mug#3" },
       ],
-      confirm: { type: "confirm" },
+      confirm: { title: { type: "plain_text" } },
     });
   });
 
