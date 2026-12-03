@@ -41,16 +41,16 @@ describe("legal pages", () => {
       expect(p("retention.body", { mail: site.contactEmail }), locale).toContain(site.contactEmail);
     }
     const termsPage = read("app/(marketing)/terms/page.tsx");
-    for (const fact of ["AGPL-3.0", "site.pricing.freeActiveMembers", "site.pricing.proPerActiveMemberUsd"]) {
+    for (const fact of ["AGPL-3.0", "site.pricing.monthlyUsd", "site.pricing.yearlyUsd", "site.pricing.trialMonths"]) {
       expect(termsPage, fact).toContain(fact);
     }
-    const plan = { name: "Pro", price: site.pricing.proPerActiveMemberUsd };
+    const plan = { name: "Subscription", monthly: site.pricing.monthlyUsd, yearly: site.pricing.yearlyUsd };
     expect(terms.t("en")("law.body")).toContain("Peru");
     expect(terms.t("es")("law.body")).toContain("Perú");
-    expect(terms.t("en")("plans.pro", plan)).toContain("$2 per active member per month");
-    expect(terms.t("es")("plans.pro", plan)).toContain("US$2 por miembro activo al mes");
-    expect(terms.t("en")("plans.free", { name: "Free", free: site.pricing.freeActiveMembers })).toContain("up to 5 active members");
-    expect(terms.t("es")("plans.free", { name: "Gratis", free: site.pricing.freeActiveMembers })).toContain("hasta 5 miembros activos");
+    expect(terms.t("en")("plans.paid", plan)).toContain("$9 per month or $79 per year per workspace");
+    expect(terms.t("es")("plans.paid", plan)).toContain("US$9 al mes o US$79 al año por espacio de trabajo");
+    expect(terms.t("en")("plans.trial", { name: "Free trial", trial: site.pricing.trialMonths })).toContain("2-month free trial");
+    expect(terms.t("es")("plans.trial", { name: "Prueba gratis", trial: site.pricing.trialMonths })).toContain("2 meses de prueba gratis");
   });
 
   test("i18n S5: titles and descriptions follow the language on the same URLs", () => {

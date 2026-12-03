@@ -1,4 +1,4 @@
-// S6, S7: billing for the web process. The Postgres billing store and the workspace plan; Polar is
+// S6, flat-pricing S3: billing for the web process. The Postgres billing store and the workspace plan; Polar is
 // optional: without POLAR_* env the app works as before and the billing page says so.
 import { workspacePlan, type BillingStore, type PlanState, type SubscriptionRecord, type WorkspaceId } from "@propi/app";
 import { createDbBilling, systemClock } from "@propi/db";
@@ -12,7 +12,7 @@ export function billingStore(): BillingStore {
 }
 
 export interface BillingView {
-  /** False when Polar is not configured: no plan limit applies. */
+  /** False when Polar is not configured: the workspace is never locked. */
   readonly configured: boolean;
   readonly plan: PlanState;
   readonly subscription: SubscriptionRecord | null;
@@ -24,9 +24,9 @@ export async function billingView(ws: WorkspaceId): Promise<BillingView> {
   return { configured: polarConfig() !== null, plan, subscription: account.subscription };
 }
 
-/** S7: the admin banner shows only when billing is configured and a Free workspace is over its limit. */
-export async function overPlanLimit(ws: WorkspaceId): Promise<PlanState | null> {
+/** flat-pricing S3: the admin banner shows only when billing is configured and the workspace is locked. */
+export async function lockedPlan(ws: WorkspaceId): Promise<PlanState | null> {
   if (polarConfig() === null) return null;
   const v = await billingView(ws);
-  return v.plan.overLimit ? v.plan : null;
+  return v.plan.locked ? v.plan : null;
 }

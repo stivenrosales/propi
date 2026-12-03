@@ -39,7 +39,7 @@ function GiftExample({ t, className }: { t: ReturnType<typeof landing.t>; classN
 
 export async function Hero() {
   const t = landing.t(await getLocale());
-  const free = site.pricing.freeActiveMembers;
+  const trial = site.pricing.trialMonths;
   return (
     <section aria-labelledby="hero-title" className="relative isolate overflow-hidden">
       <div className="mx-auto max-w-[1240px] px-4 pt-12 sm:px-6 sm:pt-16 lg:grid lg:grid-cols-[minmax(0,33rem)_minmax(0,1fr)] lg:items-center lg:gap-10 lg:px-10 lg:pt-16 lg:pb-24 xl:grid-cols-[minmax(0,37rem)_minmax(0,1fr)]">
@@ -75,7 +75,7 @@ export async function Hero() {
             className="rise mt-7 max-w-[30rem] text-lg leading-relaxed text-ink-muted text-pretty sm:text-xl"
             style={{ "--i": 2 } as React.CSSProperties}
           >
-            {t("hero.lead", { free })}
+            {t("hero.lead", { trial })}
           </p>
 
           <p
@@ -85,7 +85,7 @@ export async function Hero() {
             <span className="size-2 shrink-0 rounded-full bg-mint ring-2 ring-ink" aria-hidden="true" />
             <span>{t("hero.hosted", { domain: site.hostedDomain })}</span>
             <span aria-hidden="true" className="hidden text-ink-soft sm:inline">·</span>
-            <span className="basis-full pl-4 sm:basis-auto sm:pl-0">{t("hero.free", { free })}</span>
+            <span className="basis-full pl-4 sm:basis-auto sm:pl-0">{t("hero.free", { trial })}</span>
           </p>
 
           <div className="rise mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap" style={{ "--i": 3 } as React.CSSProperties}>

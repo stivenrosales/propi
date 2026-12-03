@@ -104,11 +104,11 @@ export const terms = defineMessages(
       "Propi is peer recognition for Slack: members give props, balances are kept in a ledger, and props can be redeemed in your team's shop. The hosted Propi is operated by Stiven Rosales, an individual based in Peru. How we handle data is described in our {privacy}.",
     "privacyLink": "Privacy Policy",
     "plans.title": "Plans and billing",
-    "plans.free.name": "Free",
-    "plans.free": "{name}: up to {free} active members per workspace.",
-    "plans.pro.name": "Pro",
-    "plans.pro":
-      "{name}: ${price} per active member per month, billed by Polar, our merchant of record. Seats follow your active members, so the number you pay for changes as members join or are deactivated.",
+    "plans.trial.name": "Free trial",
+    "plans.trial": "{name}: every workspace starts with a {trial}-month free trial. Polar asks for a payment method to start it and charges the plan you chose when the trial ends, unless you cancel before then.",
+    "plans.paid.name": "Subscription",
+    "plans.paid":
+      "{name}: ${monthly} per month or ${yearly} per year per workspace, whatever the number of members, billed by Polar, our merchant of record. Without an active subscription, recognition keeps working but the reward shop takes no new redemptions.",
     "plans.polar": "Polar handles checkout, invoices, taxes and cancellations under its own terms.",
     "use.title": "Acceptable use",
     "use.body":
@@ -142,11 +142,11 @@ export const terms = defineMessages(
       "Propi es reconocimiento entre compañeros para Slack: los miembros se dan reconocimientos, los saldos se llevan en un registro y los reconocimientos se pueden canjear en la tienda de tu equipo. Propi en la nube lo opera Stiven Rosales, una persona natural con sede en Perú. Cómo tratamos los datos se describe en nuestra {privacy}.",
     "privacyLink": "Política de privacidad",
     "plans.title": "Planes y facturación",
-    "plans.free.name": "Gratis",
-    "plans.free": "{name}: hasta {free} miembros activos por espacio de trabajo.",
-    "plans.pro.name": "Pro",
-    "plans.pro":
-      "{name}: US${price} por miembro activo al mes, facturado por Polar, nuestro comerciante registrado. Los puestos siguen a tus miembros activos, así que la cantidad que pagas cambia cuando se suman miembros o se desactivan.",
+    "plans.trial.name": "Prueba gratis",
+    "plans.trial": "{name}: todo espacio de trabajo empieza con {trial} meses de prueba gratis. Polar pide un método de pago para empezarla y cobra el plan que elegiste cuando termina, salvo que canceles antes.",
+    "plans.paid.name": "Suscripción",
+    "plans.paid":
+      "{name}: US${monthly} al mes o US${yearly} al año por espacio de trabajo, sin importar cuántos miembros tenga, facturado por Polar, nuestro comerciante registrado. Sin una suscripción activa, los reconocimientos siguen funcionando, pero la tienda de recompensas no acepta canjes nuevos.",
     "plans.polar": "Polar se encarga del pago, las facturas, los impuestos y las cancelaciones según sus propios términos.",
     "use.title": "Uso aceptable",
     "use.body":

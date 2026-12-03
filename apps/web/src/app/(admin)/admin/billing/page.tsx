@@ -4,13 +4,14 @@ import { billingPage } from "@/i18n/admin-billing.messages";
 import { getLocale } from "@/i18n/locale";
 import { requireViewer } from "@/server/auth";
 import { billingView } from "@/server/billing";
-import { manageBillingAction, upgradeToProAction } from "@/server/billing-actions";
+import { manageBillingAction, startTrialAction } from "@/server/billing-actions";
+import { site } from "@/content/site";
 
 export async function generateMetadata() {
   return { title: billingPage.t(await getLocale())("title") };
 }
 
-// S6, S7: the workspace plan, active members against the Free limit, upgrade and manage through Polar.
+// S6, flat-pricing S1-S3: the workspace plan, the trial and the flat price, start and manage through Polar.
 export default async function Billing({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const viewer = await requireViewer("admin");
   const sp = await searchParams;
@@ -18,6 +19,8 @@ export default async function Billing({ searchParams }: { searchParams: Promise<
   const sub = subscription;
   const L = await getLocale();
   const t = billingPage.t(L);
+  const trial = site.pricing.trialMonths;
+  const trialing = sub !== null && sub.status === "trialing" && plan.plan === "pro";
   const date = (ms: number) => formatDate(L, ms, { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 
   return (
@@ -32,27 +35,23 @@ export default async function Billing({ searchParams }: { searchParams: Promise<
       ) : (
         <div className="grid gap-5 xl:grid-cols-2">
           <Card>
-            <CardTitle action={<Badge tone={plan.plan === "free" ? "muted" : "mint"}>{t(`plan.${plan.plan}`)}</Badge>}>{t("yourPlan")}</CardTitle>
+            <CardTitle action={<Badge tone={plan.locked ? "muted" : "mint"}>{t(trialing ? "plan.trial" : `plan.${plan.plan}`)}</Badge>}>{t("yourPlan")}</CardTitle>
             <div className={sub !== null && plan.plan === "pro" ? "grid gap-3 sm:grid-cols-2" : "grid gap-3"}>
-              <Stat label={t("activeMembers")} value={plan.activeMembers} sub={plan.limit === null ? t("noLimit") : t("freeLimit", { limit: plan.limit })} tone={plan.overLimit ? "coral" : "white"} />
+              <Stat label={t("activeMembers")} value={plan.activeMembers} sub={t("noLimit")} tone={plan.locked ? "coral" : "white"} />
               {sub !== null && plan.plan === "pro" ? (
-                <Stat label={sub.cancelAtPeriodEnd ? t("endsOn") : t("renewsOn")} value={sub.currentPeriodEnd === null ? "—" : date(sub.currentPeriodEnd)} sub={sub.seats === null ? undefined : t("seats", { count: sub.seats })} />
+                <Stat label={trialing ? t("trialEndsOn") : sub.cancelAtPeriodEnd ? t("endsOn") : t("renewsOn")} value={sub.currentPeriodEnd === null ? "—" : date(sub.currentPeriodEnd)} />
               ) : null}
             </div>
-            {plan.overLimit ? (
-              <p className="mt-4 text-sm font-semibold text-coral-ink">
-                {t("over")}
-              </p>
-            ) : null}
-            <p className="mt-4 text-sm text-ink-soft">{t("explain")}</p>
+            {plan.locked ? <p className="mt-4 text-sm font-semibold text-coral-ink">{t("locked", { trial })}</p> : null}
+            <p className="mt-4 text-sm text-ink-soft">{t("explain", { monthly: site.pricing.monthlyUsd, yearly: site.pricing.yearlyUsd, trial })}</p>
           </Card>
 
           <Card>
             <CardTitle>{t("manage")}</CardTitle>
             <div className="flex flex-wrap gap-3">
-              {plan.plan === "free" ? (
-                <form action={upgradeToProAction}>
-                  <Button>{t("upgrade")}</Button>
+              {plan.plan === "none" ? (
+                <form action={startTrialAction}>
+                  <Button>{t("startTrial", { trial })}</Button>
                 </form>
               ) : null}
               {sub !== null ? (

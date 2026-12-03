@@ -86,29 +86,32 @@ describe("S6 subscription mapping", () => {
   });
 });
 
-const cfg: PolarConfig = { accessToken: "polar_oat_x", webhookSecret: "whsec_x", productId: "prod_pro", apiBase: "https://sandbox-api.polar.sh" };
+const cfg: PolarConfig = { accessToken: "polar_oat_x", webhookSecret: "whsec_x", productIds: { monthly: "prod_month", yearly: "prod_year" }, apiBase: "https://sandbox-api.polar.sh" };
 
 describe("S6 Polar API", () => {
-  test("billing is not configured without the token or product id; sandbox is the default server", () => {
+  test("flat-pricing S6: billing needs the token, secret and both products; sandbox is the default server", () => {
+    const env = { POLAR_ACCESS_TOKEN: "t", POLAR_WEBHOOK_SECRET: "s", POLAR_MONTHLY_PRODUCT_ID: "m", POLAR_YEARLY_PRODUCT_ID: "y" };
     expect(polarConfig({})).toBeNull();
     expect(polarConfig({ POLAR_ACCESS_TOKEN: "t", POLAR_WEBHOOK_SECRET: "s" })).toBeNull();
-    expect(polarConfig({ POLAR_ACCESS_TOKEN: "t", POLAR_WEBHOOK_SECRET: "s", POLAR_PRO_PRODUCT_ID: "p" })).toEqual({ accessToken: "t", webhookSecret: "s", productId: "p", apiBase: "https://sandbox-api.polar.sh" });
-    expect(polarConfig({ POLAR_ACCESS_TOKEN: "t", POLAR_WEBHOOK_SECRET: "s", POLAR_PRO_PRODUCT_ID: "p", POLAR_SERVER: "production" })?.apiBase).toBe("https://api.polar.sh");
+    expect(polarConfig({ ...env, POLAR_YEARLY_PRODUCT_ID: "" })).toBeNull();
+    expect(polarConfig({ ...env, POLAR_MONTHLY_PRODUCT_ID: "" })).toBeNull();
+    expect(polarConfig({ POLAR_ACCESS_TOKEN: "t", POLAR_WEBHOOK_SECRET: "s", POLAR_PRO_PRODUCT_ID: "p" })).toBeNull();
+    expect(polarConfig(env)).toEqual({ accessToken: "t", webhookSecret: "s", productIds: { monthly: "m", yearly: "y" }, apiBase: "https://sandbox-api.polar.sh" });
+    expect(polarConfig({ ...env, POLAR_SERVER: "production" })?.apiBase).toBe("https://api.polar.sh");
   });
 
-  test("checkout is tied to the workspace (metadata and external customer id) with seats = active members", async () => {
+  test("flat-pricing S1 S4: checkout offers the monthly and yearly products, tied to the workspace, with no seats", async () => {
     const calls: { url: string; init: RequestInit }[] = [];
     const fetcher = async (url: string | URL | Request, init?: RequestInit) => {
       calls.push({ url: String(url), init: init! });
       return new Response(JSON.stringify({ url: "https://polar.sh/checkout/abc" }), { status: 201 });
     };
-    const url = await createCheckoutUrl(cfg, { workspaceId: "ws-1", seats: 14, successUrl: "https://propi.test/admin/billing?ok=1" }, fetcher);
+    const url = await createCheckoutUrl(cfg, { workspaceId: "ws-1", successUrl: "https://propi.test/admin/billing?ok=1" }, fetcher);
     expect(url).toBe("https://polar.sh/checkout/abc");
     expect(calls[0]!.url).toBe("https://sandbox-api.polar.sh/v1/checkouts");
     expect((calls[0]!.init.headers as Record<string, string>).Authorization).toBe("Bearer polar_oat_x");
     expect(JSON.parse(calls[0]!.init.body as string)).toEqual({
-      products: ["prod_pro"],
-      seats: 14,
+      products: ["prod_month", "prod_year"],
       metadata: { workspaceId: "ws-1" },
       external_customer_id: "ws-1",
       success_url: "https://propi.test/admin/billing?ok=1",
@@ -131,6 +134,6 @@ describe("S6 Polar API", () => {
 
   test("a Polar API error is surfaced, not swallowed", async () => {
     const fetcher = async () => new Response('{"detail":"nope"}', { status: 422 });
-    await expect(createCheckoutUrl(cfg, { workspaceId: "ws-1", seats: 1, successUrl: "https://x.test" }, fetcher)).rejects.toThrow("Polar API 422");
+    await expect(createCheckoutUrl(cfg, { workspaceId: "ws-1", successUrl: "https://x.test" }, fetcher)).rejects.toThrow("Polar API 422");
   });
 });

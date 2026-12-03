@@ -26,13 +26,13 @@ export default async function TermsPage() {
       <LegalSection id="plans" title={t("plans.title")}>
         <ul>
           <li>
-            {rich(t("plans.free", { name: "{name}", free: site.pricing.freeActiveMembers }), {
-              name: <strong>{t("plans.free.name")}</strong>,
+            {rich(t("plans.trial", { name: "{name}", trial: site.pricing.trialMonths }), {
+              name: <strong>{t("plans.trial.name")}</strong>,
             })}
           </li>
           <li>
-            {rich(t("plans.pro", { name: "{name}", price: site.pricing.proPerActiveMemberUsd }), {
-              name: <strong>{t("plans.pro.name")}</strong>,
+            {rich(t("plans.paid", { name: "{name}", monthly: site.pricing.monthlyUsd, yearly: site.pricing.yearlyUsd }), {
+              name: <strong>{t("plans.paid.name")}</strong>,
             })}
           </li>
         </ul>

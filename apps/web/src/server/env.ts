@@ -29,20 +29,23 @@ export const devLoginEnabled = (env: Readonly<Record<string, string | undefined>
   env.NODE_ENV !== "production" && env.PROPI_DEV_LOGIN === "true";
 
 /**
- * S6: Polar billing. Null (billing not configured: no plan limit, the billing page says so) unless
- * POLAR_ACCESS_TOKEN, POLAR_WEBHOOK_SECRET and POLAR_PRO_PRODUCT_ID are all set.
- * POLAR_SERVER=production uses the live API; anything else uses the sandbox.
+ * S6, flat-pricing S6: Polar billing. Null (billing not configured: never locked, the billing page says
+ * so) unless POLAR_ACCESS_TOKEN, POLAR_WEBHOOK_SECRET, POLAR_MONTHLY_PRODUCT_ID and
+ * POLAR_YEARLY_PRODUCT_ID are all set. POLAR_SERVER=production uses the live API; anything else uses
+ * the sandbox.
  */
 export function polarConfig(env: Readonly<Record<string, string | undefined>> = process.env): {
   readonly accessToken: string;
   readonly webhookSecret: string;
-  readonly productId: string;
+  /** The flat monthly and yearly products, each with the 2-month trial set in Polar. */
+  readonly productIds: { readonly monthly: string; readonly yearly: string };
   readonly apiBase: string;
 } | null {
   const accessToken = env.POLAR_ACCESS_TOKEN?.trim();
   const webhookSecret = env.POLAR_WEBHOOK_SECRET?.trim();
-  const productId = env.POLAR_PRO_PRODUCT_ID?.trim();
-  if (!accessToken || !webhookSecret || !productId) return null;
+  const monthly = env.POLAR_MONTHLY_PRODUCT_ID?.trim();
+  const yearly = env.POLAR_YEARLY_PRODUCT_ID?.trim();
+  if (!accessToken || !webhookSecret || !monthly || !yearly) return null;
   const apiBase = env.POLAR_SERVER === "production" ? "https://api.polar.sh" : "https://sandbox-api.polar.sh";
-  return { accessToken, webhookSecret, productId, apiBase };
+  return { accessToken, webhookSecret, productIds: { monthly, yearly }, apiBase };
 }

@@ -3,7 +3,7 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, test } from "vitest";
-import { site } from "../src/content/site.ts";
+import { site, yearlySavingPercent } from "../src/content/site.ts";
 import { landing } from "../src/i18n/landing.messages.ts";
 import { SIGNIN_ERRORS, signin } from "../src/i18n/signin.messages.ts";
 
@@ -13,8 +13,9 @@ describe("landing", () => {
   test("site exposes the sign-in and app entry points and the plan facts", () => {
     expect(site.signInHref).toBe("/signin");
     expect(site.appHref).toBe("/app");
-    expect(site.pricing.freeActiveMembers).toBe(5);
-    expect(site.pricing.proPerActiveMemberUsd).toBe(2);
+    expect(site.pricing.monthlyUsd).toBe(9);
+    expect(site.pricing.yearlyUsd).toBe(79);
+    expect(site.pricing.trialMonths).toBe(2);
     expect(site.pricing.billedBy).toBe("Polar");
   });
 
@@ -34,7 +35,7 @@ describe("landing", () => {
 
   test("the pricing section uses the site constants, offers Add to Slack and points to self-host", () => {
     const pricing = read("components/marketing/pricing.tsx");
-    for (const ref of ["site.pricing.freeActiveMembers", "site.pricing.proPerActiveMemberUsd", "site.pricing.billedBy", "site.installHref", "#self-host"]) {
+    for (const ref of ["site.pricing", "monthlyUsd", "yearlyUsd", "trialMonths", "billedBy", "site.installHref", "#self-host"]) {
       expect(pricing, ref).toContain(ref);
     }
     for (const locale of ["en", "es"] as const) expect(landing.t(locale)("pricing.selfHostLink"), locale).toContain("AGPL-3.0");
@@ -50,21 +51,26 @@ describe("landing", () => {
   test("the FAQ and why-propi take the plan facts from the site constants", () => {
     for (const file of ["components/marketing/faq.tsx", "components/marketing/why-propi.tsx"]) {
       const code = read(file);
-      expect(code, file).toContain("site.pricing.freeActiveMembers");
-      expect(code, file).toContain("site.pricing.proPerActiveMemberUsd");
+      for (const fact of ["site.pricing.monthlyUsd", "site.pricing.yearlyUsd", "site.pricing.trialMonths"]) expect(code, `${file} ${fact}`).toContain(fact);
     }
   });
 
   test("the pricing facts match the FAQ and why-propi copy in English and Spanish", () => {
-    const facts = { free: site.pricing.freeActiveMembers, price: site.pricing.proPerActiveMemberUsd };
+    const facts = { monthly: site.pricing.monthlyUsd, yearly: site.pricing.yearlyUsd, trial: site.pricing.trialMonths };
     const en = landing.t("en");
-    expect(en("faq.cost.a", facts)).toContain("up to 5 active members");
-    expect(en("faq.cost.a", facts)).toContain("$2 per active member per month");
-    expect(en("why.pricing.detail", facts)).toContain("deactivated members never count");
+    expect(en("faq.cost.a", facts)).toContain("$9 a month or $79 a year for the whole workspace");
+    expect(en("faq.cost.a", facts)).toContain("2-month free trial");
+    expect(en("why.pricing.detail", facts)).toBe("$9 a month or $79 a year for your whole workspace, however many people join. Start with a 2-month free trial.");
     const es = landing.t("es");
-    expect(es("faq.cost.a", facts)).toContain("hasta 5 miembros activos");
-    expect(es("faq.cost.a", facts)).toContain("US$2 por miembro activo al mes");
-    expect(es("why.pricing.detail", facts)).toContain("los miembros desactivados nunca cuentan");
+    expect(es("faq.cost.a", facts)).toContain("US$9 al mes o US$79 al año por todo el espacio de trabajo");
+    expect(es("faq.cost.a", facts)).toContain("2 meses de prueba gratis");
+    expect(es("why.pricing.detail", facts)).toContain("sin importar cuántas personas se sumen");
+  });
+
+  test("flat-pricing S1: the yearly plan shows its saving against twelve monthly payments", () => {
+    expect(yearlySavingPercent()).toBe(26);
+    expect(read("components/marketing/pricing.tsx")).toContain("yearlySavingPercent()");
+    expect(landing.t("en")("pricing.yearly.summary", { save: 26 })).toBe("Save 26% compared with paying monthly.");
   });
 });
 
@@ -72,9 +78,9 @@ describe("i18n S1 landing and sign-in in Spanish", () => {
   test("the hero, pricing and sign-in speak Spanish, with the same plan numbers", () => {
     const es = landing.t("es");
     expect([es("hero.title.1"), es("hero.title.2"), es("hero.title.3")].join(" ")).toBe("Da las gracias. Haz que cuente.");
-    expect(es("hero.free", { free: site.pricing.freeActiveMembers })).toBe("gratis hasta 5 miembros activos");
-    expect(es("pricing.title")).toBe("Precios simples. Empieza gratis.");
-    expect(es("pricing.pro.point2", { billedBy: site.pricing.billedBy })).toBe("Facturado a través de Polar");
+    expect(es("hero.free", { trial: site.pricing.trialMonths })).toBe("2 meses de prueba gratis");
+    expect(es("pricing.title", { trial: site.pricing.trialMonths })).toBe("Un solo precio. Pruébalo gratis 2 meses.");
+    expect(es("pricing.point.billing", { billedBy: site.pricing.billedBy })).toBe("Facturado a través de Polar, cancela cuando quieras");
     expect(landing.t("en")("hero.title.1")).toBe("Say thanks.");
     expect(signin.t("es")("title")).toBe("Hola de nuevo");
     expect(signin.t("es")("meta.title")).toBe("Iniciar sesión");

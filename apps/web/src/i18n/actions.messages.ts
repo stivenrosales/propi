@@ -45,7 +45,7 @@ export const actions = defineMessages(
     "token.revoked": "Token revoked.",
     "endpoint.paused": "Endpoint paused.",
     "endpoint.resumed": "Endpoint resumed.",
-    "billing.thanks": "Thanks! Pro activates as soon as Polar confirms the payment.",
+    "billing.thanks": "Thanks! Your free trial starts as soon as Polar confirms it.",
   },
   {
     redeemed: "¡Canjeado! Tu canje está {state}.",
@@ -90,6 +90,6 @@ export const actions = defineMessages(
     "token.revoked": "Token revocado.",
     "endpoint.paused": "Endpoint en pausa.",
     "endpoint.resumed": "Endpoint reactivado.",
-    "billing.thanks": "¡Gracias! Pro se activa en cuanto Polar confirme el pago.",
+    "billing.thanks": "¡Gracias! Tu prueba gratis empieza en cuanto Polar la confirme.",
   },
 );

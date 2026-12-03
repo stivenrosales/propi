@@ -13,7 +13,7 @@ import { createCheckoutUrl, createPortalUrl } from "./polar";
 
 const PAGE = "/admin/billing";
 
-export async function upgradeToProAction() {
+export async function startTrialAction() {
   const v = await actionViewer("admin");
   const L = await getLocale();
   const cfg = polarConfig();
@@ -23,7 +23,7 @@ export async function upgradeToProAction() {
   if (!canStartCheckout({ subscription: view.subscription, comped: false }, Date.now() as Instant)) finish(PAGE, fail("already_subscribed"), "", L);
   let url: string;
   try {
-    url = await createCheckoutUrl(cfg, { workspaceId: v.ws, seats: view.plan.activeMembers, successUrl: `${appUrl()}${PAGE}?ok=${encodeURIComponent(actions.t(L)("billing.thanks"))}` });
+    url = await createCheckoutUrl(cfg, { workspaceId: v.ws, successUrl: `${appUrl()}${PAGE}?ok=${encodeURIComponent(actions.t(L)("billing.thanks"))}` });
   } catch {
     finish(PAGE, fail("billing_unavailable"), "", L);
   }

@@ -1,33 +1,34 @@
-import { site } from "@/content/site";
+import { site, yearlySavingPercent } from "@/content/site";
 import { ButtonLink, SlackIcon, Sparkle } from "@/components/ui/primitives";
 import { getLocale } from "@/i18n/locale";
 import { landing } from "@/i18n/landing.messages";
 
 function plans(t: ReturnType<typeof landing.t>) {
-  const free = site.pricing.freeActiveMembers;
+  const { monthlyUsd, yearlyUsd, trialMonths: trial, billedBy } = site.pricing;
+  const points = [t("pricing.point.members"), t("pricing.point.trial", { trial }), t("pricing.point.billing", { billedBy })];
   return [
     {
-      name: t("pricing.free.name"),
-      price: "$0",
-      unit: t("pricing.free.unit"),
-      summary: t("pricing.free.summary", { free }),
-      points: [t("pricing.free.point1", { free }), t("pricing.free.point2"), t("pricing.free.point3")],
+      name: t("pricing.monthly.name"),
+      price: `$${monthlyUsd}`,
+      unit: t("pricing.monthly.unit"),
+      summary: t("pricing.monthly.summary"),
+      points,
       tone: "bg-cream",
       cta: "cream" as const,
     },
     {
-      name: t("pricing.pro.name"),
-      price: `$${site.pricing.proPerActiveMemberUsd}`,
-      unit: t("pricing.pro.unit"),
-      summary: t("pricing.pro.summary"),
-      points: [t("pricing.pro.point1"), t("pricing.pro.point2", { billedBy: site.pricing.billedBy }), t("pricing.pro.point3")],
+      name: t("pricing.yearly.name"),
+      price: `$${yearlyUsd}`,
+      unit: t("pricing.yearly.unit"),
+      summary: t("pricing.yearly.summary", { save: yearlySavingPercent() }),
+      points,
       tone: "bg-sunflower",
       cta: "coral" as const,
     },
   ];
 }
 
-/** S3: the hosted plans, from the same facts as the FAQ, why-propi and the terms page. */
+/** S3, flat-pricing S1 S2: the hosted plans, from the same facts as the FAQ, why-propi and the terms page. */
 export async function Pricing() {
   const t = landing.t(await getLocale());
   return (
@@ -42,10 +43,10 @@ export async function Pricing() {
             id="pricing-title"
             className="mt-5 font-display text-[clamp(2.25rem,1.5rem+3vw,3.75rem)] leading-[0.98] font-black tracking-[-0.03em] text-balance"
           >
-            {t("pricing.title")}
+            {t("pricing.title", { trial: site.pricing.trialMonths })}
           </h2>
           <p className="mt-5 max-w-[48ch] text-lg leading-relaxed text-ink-muted">
-            {t("pricing.lead", { free: site.pricing.freeActiveMembers })}
+            {t("pricing.lead")}
           </p>
         </div>
 

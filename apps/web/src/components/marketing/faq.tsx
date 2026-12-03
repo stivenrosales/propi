@@ -4,7 +4,7 @@ import { landing } from "@/i18n/landing.messages";
 
 // The answers' plan facts come from site.pricing, matching pricing, why-propi and the terms page.
 const faqs = ["cost", "tacos", "allowance", "heytaco", "rewards", "teams"] as const;
-const facts = { free: site.pricing.freeActiveMembers, price: site.pricing.proPerActiveMemberUsd };
+const facts = { monthly: site.pricing.monthlyUsd, yearly: site.pricing.yearlyUsd, trial: site.pricing.trialMonths };
 
 export async function Faq() {
   const t = landing.t(await getLocale());

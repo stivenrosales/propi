@@ -12,8 +12,14 @@ export const site = {
   appHref: "/app",
   hostedDomain: "propihq.com",
   // Plan facts, matching the FAQ, why-propi and the terms page.
-  pricing: { freeActiveMembers: 5, proPerActiveMemberUsd: 2, billedBy: "Polar" },
+  // flat-pricing S1 S2: one price per workspace, any number of members; the trial runs in Polar.
+  pricing: { monthlyUsd: 9, yearlyUsd: 79, trialMonths: 2, billedBy: "Polar" },
   privacy: "/privacy",
   terms: "/terms",
   contactEmail: "hola@propihq.com",
 } as const;
+
+/** flat-pricing S1: what the yearly price saves against twelve monthly payments, rounded down. */
+export function yearlySavingPercent(p: { readonly monthlyUsd: number; readonly yearlyUsd: number } = site.pricing): number {
+  return Math.floor((1 - p.yearlyUsd / (p.monthlyUsd * 12)) * 100);
+}

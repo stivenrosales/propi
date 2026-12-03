@@ -105,20 +105,20 @@ async function post(cfg: PolarConfig, path: string, body: Json, fetcher: Fetch):
 }
 
 /**
- * S6: a checkout for Pro, tied to the workspace (metadata.workspaceId and external customer id).
- * Pro is a seat-based price: `seats` is the workspace's active member count (at least 1).
+ * S6, flat-pricing S1 S2: a checkout tied to the workspace (metadata.workspaceId and external customer
+ * id) offering the monthly and the yearly product; the admin picks one. The 2-month trial and the card
+ * it requires are set on the products in Polar. No seats: the price is flat (S4).
  */
 export async function createCheckoutUrl(
   cfg: PolarConfig,
-  req: { readonly workspaceId: string; readonly seats: number; readonly successUrl: string },
+  req: { readonly workspaceId: string; readonly successUrl: string },
   fetcher: Fetch = fetch,
 ): Promise<string> {
   const r = await post(
     cfg,
     "/v1/checkouts",
     {
-      products: [cfg.productId],
-      seats: Math.max(1, req.seats),
+      products: [cfg.productIds.monthly, cfg.productIds.yearly],
       metadata: { workspaceId: req.workspaceId },
       external_customer_id: req.workspaceId,
       success_url: req.successUrl,
