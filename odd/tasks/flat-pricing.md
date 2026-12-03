@@ -14,12 +14,15 @@ Branch: feat/flat-pricing. Delivery: ask-on-risk. Tests: Vitest (`npx vitest run
 
 ## Tasks
 
-- T1 S3 S4: core/app/db/server plan model (no free limit, no seat sync). Route: inline. Status: pending.
-- T2 S1 S2 S4 S5: web checkout with two products, admin billing, landing, terms, Slack texts EN/ES. Route: inline. Status: pending.
-- T3 S2 S6: Polar live products, env, deploy. Route: inline. Status: pending.
+- T1 S3 S4: core/app/db/server plan model (no free limit, no seat sync). Route: inline. Status: done, ab9f1d5.
+- T2 S1 S2 S4 S5: web checkout with two products, admin billing, landing, terms, Slack texts EN/ES. Route: inline. Status: done, 1310bb4.
+- T3 S2 S6: Polar live products, env, deploy. Route: inline. Status: done, deployed propi@1310bb4.
 
 ## Log
 
 - L1 (2026-12-03) user: "Otra cosa, cambiamos modelo de negocio, tarifa plana de 9$ al mes y al aõn cobre 79$, te aprece bien? porque mas usuariosn no nos suman mucho y es otro modleo de negocio la verdad, camovs competitivos"
 - L2 (2026-12-03) user: "esta bein 79 amigo, y si toca polar y todo el plan gratis seria prueba gratuita de 2 meses"
 - L3 (2026-12-03) user chose "B" (card at checkout, Polar-managed trial). Polar docs confirm product fields trial_interval, trial_interval_count, trial_payment_setup_required. Current free limit in code is 5 (launch-polish L6), not 10.
+- L4 (2026-12-03) T1+T2: 908/908 tests green with Postgres (dev compose on 55433), typecheck clean (root tsc -b and apps/web). Yearly saving shown as 26% (floor of 26.85%).
+- L5 (2026-12-03) T3: live token lacks products scope, so products were created in the Polar dashboard: Propi Monthly 7dde49c1-6324-4e31-a371-7ca3a9b54666 ($9/month), Propi Yearly 818e2403-a87c-4c94-8cb2-a498f5bd7a3f ($79/year), both trial 2 months with card required. /opt/propi/propi.env backed up to propi.env.bak-pre-flat-pricing, POLAR_PRO_PRODUCT_ID replaced. main fast-forwarded and deployed propi@1310bb4; a test checkout via API lists both products with trial month x2. Old "Propi Pro" seat product left active in Polar (unused). Workspace 01a2150c (2 members, no subscription) is now locked by design; Pearson stays comped.
+
