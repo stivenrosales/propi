@@ -37,7 +37,7 @@ export const devLoginEnabled = (env: Readonly<Record<string, string | undefined>
 export function polarConfig(env: Readonly<Record<string, string | undefined>> = process.env): {
   readonly accessToken: string;
   readonly webhookSecret: string;
-  /** The flat monthly and yearly products, each with the 2-month trial set in Polar. */
+  /** The flat monthly and yearly products, each with the free trial set in Polar. */
   readonly productIds: { readonly monthly: string; readonly yearly: string };
   readonly apiBase: string;
 } | null {

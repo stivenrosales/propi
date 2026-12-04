@@ -106,7 +106,7 @@ async function post(cfg: PolarConfig, path: string, body: Json, fetcher: Fetch):
 
 /**
  * S6, flat-pricing S1 S2: a checkout tied to the workspace (metadata.workspaceId and external customer
- * id) offering the monthly and the yearly product; the admin picks one. The 2-month trial and the card
+ * id) offering the monthly and the yearly product; the admin picks one. The free trial and the card
  * it requires are set on the products in Polar. No seats: the price is flat (S4).
  */
 export async function createCheckoutUrl(

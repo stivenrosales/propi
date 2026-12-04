@@ -13,7 +13,7 @@ export const site = {
   hostedDomain: "propihq.com",
   // Plan facts, matching the FAQ, why-propi and the terms page.
   // flat-pricing S1 S2: one price per workspace, any number of members; the trial runs in Polar.
-  pricing: { monthlyUsd: 9, yearlyUsd: 79, trialMonths: 2, billedBy: "Polar" },
+  pricing: { monthlyUsd: 9, yearlyUsd: 79, trialMonths: 1, billedBy: "Polar" },
   privacy: "/privacy",
   terms: "/terms",
   contactEmail: "hola@propihq.com",

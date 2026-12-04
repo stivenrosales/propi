@@ -23,7 +23,7 @@ describe("flat-pricing S3 entitlement", () => {
     expect(planState({ subscription: null, comped: false }, 500, NOW)).toEqual({ plan: "none", activeMembers: 500, locked: true });
   });
 
-  test("a trialing subscription (the 2-month trial) unlocks the workspace", () => {
+  test("a trialing subscription (the free trial) unlocks the workspace", () => {
     expect(planState({ subscription: sub({ status: "trialing" }), comped: false }, 30, NOW)).toEqual({ plan: "pro", activeMembers: 30, locked: false });
   });
 

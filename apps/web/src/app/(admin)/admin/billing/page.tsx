@@ -42,8 +42,8 @@ export default async function Billing({ searchParams }: { searchParams: Promise<
                 <Stat label={trialing ? t("trialEndsOn") : sub.cancelAtPeriodEnd ? t("endsOn") : t("renewsOn")} value={sub.currentPeriodEnd === null ? "—" : date(sub.currentPeriodEnd)} />
               ) : null}
             </div>
-            {plan.locked ? <p className="mt-4 text-sm font-semibold text-coral-ink">{t("locked", { trial })}</p> : null}
-            <p className="mt-4 text-sm text-ink-soft">{t("explain", { monthly: site.pricing.monthlyUsd, yearly: site.pricing.yearlyUsd, trial })}</p>
+            {plan.locked ? <p className="mt-4 text-sm font-semibold text-coral-ink">{t("locked", { count: trial })}</p> : null}
+            <p className="mt-4 text-sm text-ink-soft">{t("explain", { monthly: site.pricing.monthlyUsd, yearly: site.pricing.yearlyUsd, count: trial })}</p>
           </Card>
 
           <Card>
@@ -51,7 +51,7 @@ export default async function Billing({ searchParams }: { searchParams: Promise<
             <div className="flex flex-wrap gap-3">
               {plan.plan === "none" ? (
                 <form action={startTrialAction}>
-                  <Button>{t("startTrial", { trial })}</Button>
+                  <Button>{t("startTrial", { count: trial })}</Button>
                 </form>
               ) : null}
               {sub !== null ? (

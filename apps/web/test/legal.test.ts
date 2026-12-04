@@ -49,8 +49,8 @@ describe("legal pages", () => {
     expect(terms.t("es")("law.body")).toContain("Perú");
     expect(terms.t("en")("plans.paid", plan)).toContain("$9 per month or $79 per year per workspace");
     expect(terms.t("es")("plans.paid", plan)).toContain("US$9 al mes o US$79 al año por espacio de trabajo");
-    expect(terms.t("en")("plans.trial", { name: "Free trial", trial: site.pricing.trialMonths })).toContain("2-month free trial");
-    expect(terms.t("es")("plans.trial", { name: "Prueba gratis", trial: site.pricing.trialMonths })).toContain("2 meses de prueba gratis");
+    expect(terms.t("en")("plans.trial", { name: "Free trial", count: site.pricing.trialMonths })).toContain("1-month free trial");
+    expect(terms.t("es")("plans.trial", { name: "Prueba gratis", count: site.pricing.trialMonths })).toContain("1 mes de prueba gratis");
   });
 
   test("i18n S5: titles and descriptions follow the language on the same URLs", () => {

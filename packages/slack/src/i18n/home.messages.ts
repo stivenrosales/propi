@@ -12,8 +12,8 @@ export const home = defineMessages(
     level: ":star: Level {level} · {title}",
     upgrade:
       ":warning: *Your workspace has no active subscription.* Recognition keeps working, but the shop takes no new redemptions. {link}",
-    upgradeLink: "Start your 2-month free trial",
-    upgradeNoLink: "Start the 2-month free trial in the web admin",
+    upgradeLink: "Start your free trial",
+    upgradeNoLink: "Start the free trial in the web admin",
     dashboard: "Open your dashboard",
     shopLink: "{Plural} shop",
     leaderboard: ":trophy: Leaderboard",
@@ -37,8 +37,8 @@ export const home = defineMessages(
     level: ":star: Nivel {level} · {title}",
     upgrade:
       ":warning: *Tu espacio de trabajo no tiene una suscripción activa.* El reconocimiento sigue funcionando, pero la tienda no acepta canjes nuevos. {link}",
-    upgradeLink: "Empieza tu prueba gratis de 2 meses",
-    upgradeNoLink: "Empieza la prueba gratis de 2 meses desde el admin web",
+    upgradeLink: "Empieza tu prueba gratis",
+    upgradeNoLink: "Empieza la prueba gratis desde el admin web",
     dashboard: "Abrir tu panel",
     shopLink: "Tienda de {Plural}",
     leaderboard: ":trophy: Ranking",

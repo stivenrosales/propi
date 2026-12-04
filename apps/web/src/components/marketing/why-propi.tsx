@@ -10,7 +10,7 @@ function reasons(t: ReturnType<typeof landing.t>) {
     { claim: t("why.data.claim"), detail: t("why.data.detail") },
     {
       claim: t("why.pricing.claim"),
-      detail: t("why.pricing.detail", { monthly: site.pricing.monthlyUsd, yearly: site.pricing.yearlyUsd, trial: site.pricing.trialMonths }),
+      detail: t("why.pricing.detail", { monthly: site.pricing.monthlyUsd, yearly: site.pricing.yearlyUsd, count: site.pricing.trialMonths }),
     },
   ];
 }

@@ -75,7 +75,7 @@ export async function Hero() {
             className="rise mt-7 max-w-[30rem] text-lg leading-relaxed text-ink-muted text-pretty sm:text-xl"
             style={{ "--i": 2 } as React.CSSProperties}
           >
-            {t("hero.lead", { trial })}
+            {t("hero.lead", { count: trial })}
           </p>
 
           <p
@@ -85,7 +85,7 @@ export async function Hero() {
             <span className="size-2 shrink-0 rounded-full bg-mint ring-2 ring-ink" aria-hidden="true" />
             <span>{t("hero.hosted", { domain: site.hostedDomain })}</span>
             <span aria-hidden="true" className="hidden text-ink-soft sm:inline">·</span>
-            <span className="basis-full pl-4 sm:basis-auto sm:pl-0">{t("hero.free", { trial })}</span>
+            <span className="basis-full pl-4 sm:basis-auto sm:pl-0">{t("hero.free", { count: trial })}</span>
           </p>
 
           <div className="rise mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap" style={{ "--i": 3 } as React.CSSProperties}>

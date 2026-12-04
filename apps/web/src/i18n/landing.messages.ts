@@ -1,5 +1,5 @@
 // i18n S1, S5: the landing page (header, hero, how it works, features, why Propi, pricing, self-host,
-// FAQ, footer). Prices and the trial length come from site.pricing as {monthly}, {yearly} and {trial}.
+// FAQ, footer). Prices and the trial length come from site.pricing as {monthly}, {yearly} and {count}.
 import { defineMessages } from "@propi/core/i18n";
 
 export const landing = defineMessages(
@@ -28,9 +28,9 @@ export const landing = defineMessages(
     "hero.title.2": "Make it",
     "hero.title.3": "count.",
     "hero.lead":
-      "Propi turns a quick emoji in Slack into props your teammates can see, keep and spend. Add it to Slack in a minute and try it free for {trial} months, or run it on your own servers.",
+      { one: "Propi turns a quick emoji in Slack into props your teammates can see, keep and spend. Add it to Slack in a minute and try it free for {count} month, or run it on your own servers.", other: "Propi turns a quick emoji in Slack into props your teammates can see, keep and spend. Add it to Slack in a minute and try it free for {count} months, or run it on your own servers." },
     "hero.hosted": "Hosted on {domain}",
-    "hero.free": "{trial}-month free trial",
+    "hero.free": { one: "{count}-month free trial", other: "{count}-month free trial" },
     "hero.addToSlack": "Add to Slack",
     "hero.signIn": "Sign in",
     "hero.selfHostPrompt": "Prefer your own servers?",
@@ -121,11 +121,11 @@ export const landing = defineMessages(
     "why.data.detail":
       "Export gifts, ledger, redemptions and members as CSV at any time, with no date cap. Uninstalling never deletes data without a separate, explicit confirmation.",
     "why.pricing.claim": "One flat price",
-    "why.pricing.detail": "${monthly} a month or ${yearly} a year for your whole workspace, however many people join. Start with a {trial}-month free trial.",
+    "why.pricing.detail": { one: "${monthly} a month or ${yearly} a year for your whole workspace, however many people join. Start with a {count}-month free trial.", other: "${monthly} a month or ${yearly} a year for your whole workspace, however many people join. Start with a {count}-month free trial." },
 
     // Pricing
     "pricing.hosted": "Hosted on {domain}",
-    "pricing.title": "One flat price. Try it free for {trial} months.",
+    "pricing.title": { one: "One flat price. Try it free for {count} month.", other: "One flat price. Try it free for {count} months." },
     "pricing.lead": "Add Propi to Slack and we run it for you. One price for the whole workspace, no per-seat fees. Polar asks for a card to start the trial and charges only when it ends.",
     "pricing.monthly.name": "Monthly",
     "pricing.monthly.unit": "per month",
@@ -134,7 +134,7 @@ export const landing = defineMessages(
     "pricing.yearly.unit": "per year",
     "pricing.yearly.summary": "Save {save}% compared with paying monthly.",
     "pricing.point.members": "Unlimited members, everything included",
-    "pricing.point.trial": "{trial}-month free trial",
+    "pricing.point.trial": { one: "{count}-month free trial", other: "{count}-month free trial" },
     "pricing.point.billing": "Billed through {billedBy}, cancel anytime",
     "pricing.addToSlack": "Add to Slack",
     "pricing.selfHostPrompt": "Prefer to run it yourself?",
@@ -155,7 +155,7 @@ export const landing = defineMessages(
     "faq.title": "Questions, answered.",
     "faq.cost.q": "How much does Propi cost?",
     "faq.cost.a":
-      "The hosted Propi costs ${monthly} a month or ${yearly} a year for the whole workspace, with no per-seat fees, and every workspace starts with a {trial}-month free trial. Propi is also open source under the AGPL-3.0 license, so you can host it yourself for free.",
+      { one: "The hosted Propi costs ${monthly} a month or ${yearly} a year for the whole workspace, with no per-seat fees, and every workspace starts with a {count}-month free trial. Propi is also open source under the AGPL-3.0 license, so you can host it yourself for free.", other: "The hosted Propi costs ${monthly} a month or ${yearly} a year for the whole workspace, with no per-seat fees, and every workspace starts with a {count}-month free trial. Propi is also open source under the AGPL-3.0 license, so you can host it yourself for free." },
     "faq.tacos.q": "Do we have to use tacos?",
     "faq.tacos.a":
       "No. Each workspace picks its own currency: one main emoji with a singular and plural name, plus extra emoji worth more, like a fire emoji worth 3. Changing it later never rewrites past gifts.",
@@ -193,9 +193,9 @@ export const landing = defineMessages(
     "hero.title.2": "Haz que",
     "hero.title.3": "cuente.",
     "hero.lead":
-      "Propi convierte un emoji rápido en Slack en reconocimientos que tu equipo puede ver, guardar y gastar. Agrégalo a Slack en un minuto y pruébalo gratis por {trial} meses, o ejecútalo en tus propios servidores.",
+      { one: "Propi convierte un emoji rápido en Slack en reconocimientos que tu equipo puede ver, guardar y gastar. Agrégalo a Slack en un minuto y pruébalo gratis por {count} mes, o ejecútalo en tus propios servidores.", other: "Propi convierte un emoji rápido en Slack en reconocimientos que tu equipo puede ver, guardar y gastar. Agrégalo a Slack en un minuto y pruébalo gratis por {count} meses, o ejecútalo en tus propios servidores." },
     "hero.hosted": "En la nube en {domain}",
-    "hero.free": "{trial} meses de prueba gratis",
+    "hero.free": { one: "{count} mes de prueba gratis", other: "{count} meses de prueba gratis" },
     "hero.addToSlack": "Agregar a Slack",
     "hero.signIn": "Iniciar sesión",
     "hero.selfHostPrompt": "¿Prefieres tus propios servidores?",
@@ -283,10 +283,10 @@ export const landing = defineMessages(
     "why.data.detail":
       "Exporta regalos, registro, canjes y miembros en CSV cuando quieras, sin límite de fechas. Desinstalar nunca borra datos sin una confirmación aparte y explícita.",
     "why.pricing.claim": "Un solo precio fijo",
-    "why.pricing.detail": "US${monthly} al mes o US${yearly} al año por todo tu espacio de trabajo, sin importar cuántas personas se sumen. Empieza con {trial} meses de prueba gratis.",
+    "why.pricing.detail": { one: "US${monthly} al mes o US${yearly} al año por todo tu espacio de trabajo, sin importar cuántas personas se sumen. Empieza con {count} mes de prueba gratis.", other: "US${monthly} al mes o US${yearly} al año por todo tu espacio de trabajo, sin importar cuántas personas se sumen. Empieza con {count} meses de prueba gratis." },
 
     "pricing.hosted": "En la nube en {domain}",
-    "pricing.title": "Un solo precio. Pruébalo gratis {trial} meses.",
+    "pricing.title": { one: "Un solo precio. Pruébalo gratis {count} mes.", other: "Un solo precio. Pruébalo gratis {count} meses." },
     "pricing.lead": "Agrega Propi a Slack y nosotros lo operamos. Un precio para todo el espacio de trabajo, sin cobro por persona. Polar pide una tarjeta para empezar la prueba y solo cobra cuando termina.",
     "pricing.monthly.name": "Mensual",
     "pricing.monthly.unit": "al mes",
@@ -295,7 +295,7 @@ export const landing = defineMessages(
     "pricing.yearly.unit": "al año",
     "pricing.yearly.summary": "Ahorra {save}% frente al pago mensual.",
     "pricing.point.members": "Miembros ilimitados, todo incluido",
-    "pricing.point.trial": "{trial} meses de prueba gratis",
+    "pricing.point.trial": { one: "{count} mes de prueba gratis", other: "{count} meses de prueba gratis" },
     "pricing.point.billing": "Facturado a través de {billedBy}, cancela cuando quieras",
     "pricing.addToSlack": "Agregar a Slack",
     "pricing.selfHostPrompt": "¿Prefieres ejecutarlo tú?",
@@ -314,7 +314,7 @@ export const landing = defineMessages(
     "faq.title": "Preguntas, respondidas.",
     "faq.cost.q": "¿Cuánto cuesta Propi?",
     "faq.cost.a":
-      "Propi en la nube cuesta US${monthly} al mes o US${yearly} al año por todo el espacio de trabajo, sin cobro por persona, y todo espacio de trabajo empieza con {trial} meses de prueba gratis. Propi también es de código abierto con licencia AGPL-3.0, así que puedes alojarlo tú gratis.",
+      { one: "Propi en la nube cuesta US${monthly} al mes o US${yearly} al año por todo el espacio de trabajo, sin cobro por persona, y todo espacio de trabajo empieza con {count} mes de prueba gratis. Propi también es de código abierto con licencia AGPL-3.0, así que puedes alojarlo tú gratis.", other: "Propi en la nube cuesta US${monthly} al mes o US${yearly} al año por todo el espacio de trabajo, sin cobro por persona, y todo espacio de trabajo empieza con {count} meses de prueba gratis. Propi también es de código abierto con licencia AGPL-3.0, así que puedes alojarlo tú gratis." },
     "faq.tacos.q": "¿Tenemos que usar tacos?",
     "faq.tacos.a":
       "No. Cada espacio de trabajo elige su propia moneda: un emoji principal con nombre en singular y plural, más emojis extra que valen más, como un fuego que vale 3. Cambiarla después nunca reescribe los regalos anteriores.",

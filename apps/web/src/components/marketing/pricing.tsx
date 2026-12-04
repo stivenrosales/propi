@@ -5,7 +5,7 @@ import { landing } from "@/i18n/landing.messages";
 
 function plans(t: ReturnType<typeof landing.t>) {
   const { monthlyUsd, yearlyUsd, trialMonths: trial, billedBy } = site.pricing;
-  const points = [t("pricing.point.members"), t("pricing.point.trial", { trial }), t("pricing.point.billing", { billedBy })];
+  const points = [t("pricing.point.members"), t("pricing.point.trial", { count: trial }), t("pricing.point.billing", { billedBy })];
   return [
     {
       name: t("pricing.monthly.name"),
@@ -43,7 +43,7 @@ export async function Pricing() {
             id="pricing-title"
             className="mt-5 font-display text-[clamp(2.25rem,1.5rem+3vw,3.75rem)] leading-[0.98] font-black tracking-[-0.03em] text-balance"
           >
-            {t("pricing.title", { trial: site.pricing.trialMonths })}
+            {t("pricing.title", { count: site.pricing.trialMonths })}
           </h2>
           <p className="mt-5 max-w-[48ch] text-lg leading-relaxed text-ink-muted">
             {t("pricing.lead")}

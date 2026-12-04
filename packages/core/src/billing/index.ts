@@ -1,6 +1,6 @@
 // S6, flat-pricing S1-S3: plans and entitlement. Pure: the subscription record comes from a port.
 //
-// One flat price per workspace (monthly or yearly), with a 2-month trial that Polar runs on the product.
+// One flat price per workspace (monthly or yearly), with a free trial that Polar runs on the product.
 // Plans: none (no live subscription: the workspace is locked), Pro (trialing or paid), Comped (never
 // billed). Recognition is never limited by the plan; a locked workspace only takes no new reward shop
 // redemptions or contributions (see planLimitReject). The active member count is informational.

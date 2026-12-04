@@ -105,7 +105,7 @@ export const terms = defineMessages(
     "privacyLink": "Privacy Policy",
     "plans.title": "Plans and billing",
     "plans.trial.name": "Free trial",
-    "plans.trial": "{name}: every workspace starts with a {trial}-month free trial. Polar asks for a payment method to start it and charges the plan you chose when the trial ends, unless you cancel before then.",
+    "plans.trial": { one: "{name}: every workspace starts with a {count}-month free trial. Polar asks for a payment method to start it and charges the plan you chose when the trial ends, unless you cancel before then.", other: "{name}: every workspace starts with a {count}-month free trial. Polar asks for a payment method to start it and charges the plan you chose when the trial ends, unless you cancel before then." },
     "plans.paid.name": "Subscription",
     "plans.paid":
       "{name}: ${monthly} per month or ${yearly} per year per workspace, whatever the number of members, billed by Polar, our merchant of record. Without an active subscription, recognition keeps working but the reward shop takes no new redemptions.",
@@ -143,7 +143,7 @@ export const terms = defineMessages(
     "privacyLink": "Política de privacidad",
     "plans.title": "Planes y facturación",
     "plans.trial.name": "Prueba gratis",
-    "plans.trial": "{name}: todo espacio de trabajo empieza con {trial} meses de prueba gratis. Polar pide un método de pago para empezarla y cobra el plan que elegiste cuando termina, salvo que canceles antes.",
+    "plans.trial": { one: "{name}: todo espacio de trabajo empieza con {count} mes de prueba gratis. Polar pide un método de pago para empezarla y cobra el plan que elegiste cuando termina, salvo que canceles antes.", other: "{name}: todo espacio de trabajo empieza con {count} meses de prueba gratis. Polar pide un método de pago para empezarla y cobra el plan que elegiste cuando termina, salvo que canceles antes." },
     "plans.paid.name": "Suscripción",
     "plans.paid":
       "{name}: US${monthly} al mes o US${yearly} al año por espacio de trabajo, sin importar cuántos miembros tenga, facturado por Polar, nuestro comerciante registrado. Sin una suscripción activa, los reconocimientos siguen funcionando, pero la tienda de recompensas no acepta canjes nuevos.",

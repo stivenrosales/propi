@@ -151,7 +151,7 @@ describe("flat-pricing S3 locked shop in Slack", () => {
   test("an admin of a workspace with no subscription sees the trial prompt in App Home", () => {
     const json = JSON.stringify(homeView({ ...home, upgradePrompt: true }, ctx).blocks);
     expect(json).toContain("Your workspace has no active subscription.");
-    expect(json).toContain("<https://propi.example/admin/billing|Start your 2-month free trial>");
+    expect(json).toContain("<https://propi.example/admin/billing|Start your free trial>");
   });
 
   test("without the prompt field (or false) the App Home is unchanged", () => {
@@ -160,7 +160,7 @@ describe("flat-pricing S3 locked shop in Slack", () => {
   });
 
   test("a refused redemption explains that the shop needs a subscription", () => {
-    expect(errorText({ code: "plan_limit" }, ctx)).toBe("The reward shop needs an active subscription. Ask an admin to start the 2-month free trial.");
+    expect(errorText({ code: "plan_limit" }, ctx)).toBe("The reward shop needs an active subscription. Ask an admin to start the free trial.");
   });
 });
 
@@ -182,7 +182,7 @@ describe("i18n S1 S4d Slack texts in Spanish", () => {
       "Eso costaría 6 tacos, pero hoy te quedan 2 tacos por dar. Menciona a menos personas o usa menos tacos; tu cupo se renueva a medianoche.",
     );
     expect(errorText({ code: "illegal_transition", from: "approved" } as never, es)).toBe("Ese canje ya está aprobado.");
-    expect(errorText({ code: "plan_limit" }, es)).toBe("La tienda necesita una suscripción activa. Pídele a un admin que empiece la prueba gratis de 2 meses.");
+    expect(errorText({ code: "plan_limit" }, es)).toBe("La tienda necesita una suscripción activa. Pídele a un admin que empiece la prueba gratis.");
   });
 
   test("a redemption approval with a quantity, its buttons and the member's notice", () => {
@@ -204,7 +204,7 @@ describe("i18n S1 S4d Slack texts in Spanish", () => {
     expect(json).toContain("*Recibidos*\\n:taco: 1,234");
     expect(json).toContain("*Te quedan por dar hoy*\\n4 de 5");
     expect(json).toContain("Tu espacio de trabajo no tiene una suscripción activa.");
-    expect(json).toContain("<https://propi.example/admin/billing|Empieza tu prueba gratis de 2 meses>");
+    expect(json).toContain("<https://propi.example/admin/billing|Empieza tu prueba gratis>");
     expect(json).toContain(":shopping_bags: Tienda");
     expect(json).not.toMatch(/You can spend|Left to give|Received/);
     expect(JSON.stringify(homeView(homeData, ctx).blocks)).toContain("*Received*\\n:taco: 1,234");

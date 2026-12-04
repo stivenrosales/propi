@@ -15,7 +15,7 @@ describe("landing", () => {
     expect(site.appHref).toBe("/app");
     expect(site.pricing.monthlyUsd).toBe(9);
     expect(site.pricing.yearlyUsd).toBe(79);
-    expect(site.pricing.trialMonths).toBe(2);
+    expect(site.pricing.trialMonths).toBe(1);
     expect(site.pricing.billedBy).toBe("Polar");
   });
 
@@ -56,14 +56,14 @@ describe("landing", () => {
   });
 
   test("the pricing facts match the FAQ and why-propi copy in English and Spanish", () => {
-    const facts = { monthly: site.pricing.monthlyUsd, yearly: site.pricing.yearlyUsd, trial: site.pricing.trialMonths };
+    const facts = { monthly: site.pricing.monthlyUsd, yearly: site.pricing.yearlyUsd, count: site.pricing.trialMonths };
     const en = landing.t("en");
     expect(en("faq.cost.a", facts)).toContain("$9 a month or $79 a year for the whole workspace");
-    expect(en("faq.cost.a", facts)).toContain("2-month free trial");
-    expect(en("why.pricing.detail", facts)).toBe("$9 a month or $79 a year for your whole workspace, however many people join. Start with a 2-month free trial.");
+    expect(en("faq.cost.a", facts)).toContain("1-month free trial");
+    expect(en("why.pricing.detail", facts)).toBe("$9 a month or $79 a year for your whole workspace, however many people join. Start with a 1-month free trial.");
     const es = landing.t("es");
     expect(es("faq.cost.a", facts)).toContain("US$9 al mes o US$79 al año por todo el espacio de trabajo");
-    expect(es("faq.cost.a", facts)).toContain("2 meses de prueba gratis");
+    expect(es("faq.cost.a", facts)).toContain("1 mes de prueba gratis");
     expect(es("why.pricing.detail", facts)).toContain("sin importar cuántas personas se sumen");
   });
 
@@ -78,8 +78,8 @@ describe("i18n S1 landing and sign-in in Spanish", () => {
   test("the hero, pricing and sign-in speak Spanish, with the same plan numbers", () => {
     const es = landing.t("es");
     expect([es("hero.title.1"), es("hero.title.2"), es("hero.title.3")].join(" ")).toBe("Da las gracias. Haz que cuente.");
-    expect(es("hero.free", { trial: site.pricing.trialMonths })).toBe("2 meses de prueba gratis");
-    expect(es("pricing.title", { trial: site.pricing.trialMonths })).toBe("Un solo precio. Pruébalo gratis 2 meses.");
+    expect(es("hero.free", { count: site.pricing.trialMonths })).toBe("1 mes de prueba gratis");
+    expect(es("pricing.title", { count: site.pricing.trialMonths })).toBe("Un solo precio. Pruébalo gratis 1 mes.");
     expect(es("pricing.point.billing", { billedBy: site.pricing.billedBy })).toBe("Facturado a través de Polar, cancela cuando quieras");
     expect(landing.t("en")("hero.title.1")).toBe("Say thanks.");
     expect(signin.t("es")("title")).toBe("Hola de nuevo");

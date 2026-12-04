@@ -24,7 +24,7 @@ describe("error texts (lib/format.ts) in both languages", () => {
     expect(errorMessage("es", { code: "not_found", what: "endpoint" })).toBe("No encontramos: el endpoint.");
     expect(errorMessage("es", { code: "avatar_locked", minLevel: 4 })).toBe("Ese avatar se desbloquea en el nivel 4.");
     expect(errorMessage("es", { code: "illegal_transition" })).toBe("Ese elemento ya no puede pasar a ese estado.");
-    expect(errorMessage("es", { code: "plan_limit" })).toBe("La tienda necesita una suscripción activa. Pídele a un admin que empiece la prueba gratis de 2 meses.");
+    expect(errorMessage("es", { code: "plan_limit" })).toBe("La tienda necesita una suscripción activa. Pídele a un admin que empiece la prueba gratis.");
   });
 
   test("every coded error has a Spanish text that differs from the English one", () => {
@@ -56,7 +56,7 @@ describe("representative surfaces resolve in both languages", () => {
     expect(stateName(shell.t("en"), "pending")).toBe("Pending");
     expect(stateName(shell.t("es"), "pending")).toBe("Pendiente");
     expect(stateName(shell.t("es"), "mystery")).toBe("Mystery");
-    expect(shell.t("es")("plan.overDetail")).toBe("Los reconocimientos siguen funcionando, pero la tienda de recompensas no acepta canjes nuevos hasta que empieces la prueba gratis de 2 meses.");
+    expect(shell.t("es")("plan.overDetail")).toBe("Los reconocimientos siguen funcionando, pero la tienda de recompensas no acepta canjes nuevos hasta que empieces la prueba gratis.");
   });
 
   test("member home and shop (quantity stepper)", () => {
@@ -71,9 +71,10 @@ describe("representative surfaces resolve in both languages", () => {
 
   test("admin settings, billing and action confirmations", () => {
     expect(settingsPage.t("es")("title")).toBe("Configuración");
-    expect(billingPage.t("en")("startTrial", { trial: 2 })).toBe("Start the 2-month free trial");
-    expect(billingPage.t("es")("startTrial", { trial: 2 })).toBe("Empezar la prueba gratis de 2 meses");
-    expect(billingPage.t("es")("explain", { monthly: 9, yearly: 79, trial: 2 })).toContain("US$9 al mes o US$79 al año");
+    expect(billingPage.t("en")("startTrial", { count: 1 })).toBe("Start the 1-month free trial");
+    expect(billingPage.t("es")("startTrial", { count: 2 })).toBe("Empezar la prueba gratis de 2 meses");
+    expect(billingPage.t("es")("startTrial", { count: 1 })).toBe("Empezar la prueba gratis de 1 mes");
+    expect(billingPage.t("es")("explain", { monthly: 9, yearly: 79, count: 1 })).toContain("US$9 al mes o US$79 al año");
     expect(actions.t("en")("redeemed", { state: "pending" })).toBe("Redeemed! Your redemption is pending.");
     expect(actions.t("es")("redeemed", { state: stateName(shell.t("es"), "pending").toLowerCase() })).toBe("¡Canjeado! Tu canje está pendiente.");
   });
