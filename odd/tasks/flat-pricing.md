@@ -17,7 +17,7 @@ Branch: feat/flat-pricing. Delivery: ask-on-risk. Tests: Vitest (`npx vitest run
 - T1 S3 S4: core/app/db/server plan model (no free limit, no seat sync). Route: inline. Status: done, ab9f1d5.
 - T2 S1 S2 S4 S5: web checkout with two products, admin billing, landing, terms, Slack texts EN/ES. Route: inline. Status: done, 1310bb4.
 - T3 S2 S6: Polar live products, env, deploy. Route: inline. Status: done, deployed propi@1310bb4.
-- T4 S2 S5: trial 2 -> 1 month in code, copy (plural one/other on {count}), Polar products, deploy. Route: inline. Status: in progress.
+- T4 S2 S5: trial 2 -> 1 month in code, copy (plural one/other on {count}), Polar products, deploy. Route: inline. Status: done, ada8c21, deployed propi@ada8c21.
 
 ## Log
 
@@ -27,3 +27,4 @@ Branch: feat/flat-pricing. Delivery: ask-on-risk. Tests: Vitest (`npx vitest run
 - L4 (2026-12-03) T1+T2: 908/908 tests green with Postgres (dev compose on 55433), typecheck clean (root tsc -b and apps/web). Yearly saving shown as 26% (floor of 26.85%).
 - L5 (2026-12-03) T3: live token lacks products scope, so products were created in the Polar dashboard: Propi Monthly 7dde49c1-6324-4e31-a371-7ca3a9b54666 ($9/month), Propi Yearly 818e2403-a87c-4c94-8cb2-a498f5bd7a3f ($79/year), both trial 2 months with card required. /opt/propi/propi.env backed up to propi.env.bak-pre-flat-pricing, POLAR_PRO_PRODUCT_ID replaced. main fast-forwarded and deployed propi@1310bb4; a test checkout via API lists both products with trial month x2. Old "Propi Pro" seat product left active in Polar (unused). Workspace 01a2150c (2 members, no subscription) is now locked by design; Pearson stays comped.
 - L6 (2026-12-03) user: "ok, esta bien amigo, pero mejor 1 mes gratis amigo, cmaibes esotambien en codigo y todo". site.pricing.trialMonths 1; trial copy fed by site.pricing became plurals on {count} so "1 mes" / "2 meses" both read right; hardcoded "2-month" copy in Slack Home, plan_limit errors and the admin banner now says "the free trial" with no length. RED 11 tests, GREEN 908/908, typecheck clean.
+- L7 (2026-12-03) T4: Polar Propi Monthly and Propi Yearly edited in dashboard to trial 1 month (API checkout confirms trial 1 month on both). Deployed propi@ada8c21, web and server 1/1, landing and terms show "1-month free trial". Pearson infographic and proposal page updated to 1 mes.
